@@ -1,0 +1,47 @@
+pipeline {
+    agent any
+
+    environment {
+        DOCKERHUB_USER = "DOCKERHUB_USERNAME"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'GITHUB_REPO_URL'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh "docker build -t ${DOCKERHUB_USER}/demoapp:latest ."
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'U',
+                    passwordVariable: 'P'
+                )]) {
+                    sh 'echo $P | docker login -u $U --password-stdin'
+                    sh "docker push ${DOCKERHUB_USER}/demoapp:latest"
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh 'export KUBECONFIG=/var/lib/jenkins/.kube/config && kubectl apply -f k8s/deploy.yaml'
+                sh 'export KUBECONFIG=/var/lib/jenkins/.kube/config && kubectl rollout restart deployment/demoapp'
+            }
+        }
+    }
+}
