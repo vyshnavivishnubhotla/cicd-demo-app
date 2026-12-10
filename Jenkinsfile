@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'GITHUB_REPO_URL'
+                checkout scm
             }
         }
 
