@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER = "DOCKERHUB_USERNAME"
+        DOCKERHUB_USER = "vyshnavisharma4"
     }
 
     stages {
