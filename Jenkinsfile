@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    environment {
-        DOCKERHUB_USER = "vyshnavisharma4"
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -20,7 +16,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh "docker build -t ${DOCKERHUB_USER}/demoapp:latest ."
+                sh 'docker build -t vyshnavisharma4/demoapp:latest .'
             }
         }
 
@@ -31,15 +27,23 @@ pipeline {
                     usernameVariable: 'U',
                     passwordVariable: 'P'
                 )]) {
-                    sh 'echo $P | docker login -u $U --password-stdin'
-                    sh "docker push ${DOCKERHUB_USER}/demoapp:latest"
+                    sh '''
+                        echo "$P" | docker login -u "$U" --password-stdin
+                        docker push vyshnavisharma4/demoapp:latest
+                        docker logout
+                    '''
                 }
             }
         }
 
         stage('Deploy') {
-    steps {
-        sh 'KUBECONFIG=/var/lib/jenkins/.kube/config /usr/local/bin/k3s kubectl apply -f k8s/deploy.yaml'
-        sh 'KUBECONFIG=/var/lib/jenkins/.kube/config /usr/local/bin/k3s kubectl rollout status deployment/demoapp'
+            steps {
+                sh '''
+                    export KUBECONFIG=/var/lib/jenkins/.kube/config
+                    /snap/bin/kubectl apply -f k8s/deploy.yaml
+                    /snap/bin/kubectl rollout status deployment/demoapp
+                '''
+            }
+        }
     }
 }
