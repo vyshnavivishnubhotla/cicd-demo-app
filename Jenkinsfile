@@ -38,10 +38,8 @@ pipeline {
         }
 
         stage('Deploy') {
-            steps {
-                sh 'export KUBECONFIG=/var/lib/jenkins/.kube/config && kubectl apply -f k8s/deploy.yaml'
-                sh 'export KUBECONFIG=/var/lib/jenkins/.kube/config && kubectl rollout restart deployment/demoapp'
-            }
-        }
+    steps {
+        sh 'KUBECONFIG=/var/lib/jenkins/.kube/config /usr/local/bin/k3s kubectl apply -f k8s/deploy.yaml'
+        sh 'KUBECONFIG=/var/lib/jenkins/.kube/config /usr/local/bin/k3s kubectl rollout status deployment/demoapp'
     }
 }
