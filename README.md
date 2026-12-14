@@ -68,3 +68,6 @@ To understand and demonstrate the integration of Java application development, M
 Author
 
 Vyshnavi
+
+`Testing automatic Jenkins build trigger.
+Automatic Jenkins build test

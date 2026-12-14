@@ -5,6 +5,7 @@ import java.net.InetSocketAddress;
 import java.io.OutputStream;
 
 public class App {
+    // Testing automatic Jenkins trigger
     public static void main(String[] args) throws Exception {
 
         HttpServer server = HttpServer.create(
@@ -12,7 +13,7 @@ public class App {
         );
 
         server.createContext("/", exchange -> {
-            String response = "Hello from my CI/CD Pipeline! Version 1.0";
+            String response = "Hello from my CI/CD Pipeline! Version 2.0";
 
             exchange.sendResponseHeaders(200, response.length());
 

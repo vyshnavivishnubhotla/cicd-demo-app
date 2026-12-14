@@ -14,7 +14,8 @@ spec:
     spec:
       containers:
         - name: demoapp
-          image: DOCKERHUB_USERNAME/demoapp:latest
+          image: vyshnavisharma4/demoapp:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8081
 ---

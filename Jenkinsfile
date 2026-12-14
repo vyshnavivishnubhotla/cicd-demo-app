@@ -10,7 +10,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'cd src/main/java/com/example && mvn clean package -DskipTests'
+                sh 'mvn clean package -DskipTests'
             }
         }
 
@@ -41,6 +41,7 @@ pipeline {
                 sh '''
                     export KUBECONFIG=/var/lib/jenkins/.kube/config
                     /snap/bin/kubectl apply -f k8s/deploy.yaml
+                    /snap/bin/kubectl rollout restart deployment/demoapp
                     /snap/bin/kubectl rollout status deployment/demoapp
                 '''
             }
