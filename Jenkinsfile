@@ -10,7 +10,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'cd src/main/java/com/example && mvn clean package -DskipTests'
+                sh 'mvn clean package -DskipTests'
             }
         }
 
