@@ -12,7 +12,7 @@ public class App {
         );
 
         server.createContext("/", exchange -> {
-            String response = "Hello from my CI/CD Pipeline! Version 2.1";
+            String response = "Hello from my CI/CD Pipeline! Version 2.0";
 
             exchange.sendResponseHeaders(200, response.length());
 
