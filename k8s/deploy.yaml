@@ -15,6 +15,7 @@ spec:
       containers:
         - name: demoapp
           image: vyshnavisharma4/demoapp:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8081
 ---
